@@ -24,7 +24,8 @@ abstract: >-
   solver for Schwarzschild and Kerr, WKB cross-check, and a spectroscopy
   front-end realizing the no-hair consistency test). Every published value
   carries an explicit scientific truth tier. AI-assisted, human-directed and
-  human-reviewed; physics validated against independent published references.
+  human-reviewed. The lab reproduces known results of classical general
+  relativity; the simulator physics has not been independently audited.
 keywords:
   - general relativity
   - black holes
@@ -32,6 +33,6 @@ keywords:
   - quasinormal modes
   - black-hole spectroscopy
   - no-hair theorem
-  - numerical relativity
+  - null geodesics
   - AI-assisted research
 license: LicenseRef-Proprietary-AllRightsReserved

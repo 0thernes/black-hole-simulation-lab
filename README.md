@@ -7,17 +7,24 @@ by this engine from the validated Schwarzschild null-geodesic equation. The
 disk's far side is bent up and over the shadow by spacetime curvature (the
 lensing warp), and one side blazes bright while the other dims — relativistic
 Doppler beaming of the orbiting material (∝ g⁴), the EHT-style asymmetry. The
-lensing geometry and the redshift factor g are GR-exact; the emissivity/colour
-ramp is a `visualization_metaphor`. See [docs/images/](docs/images/README.md).*
+lensing geometry and the redshift factor g follow the exact GR equations,
+integrated numerically in floating point; the emissivity/colour ramp is a
+`visualization_metaphor`. See [docs/images/](docs/images/README.md).*
 
 ![Asymmetric D-shaped shadow of a spinning Kerr black hole, a/M = 0.99](docs/images/kerr_shadow_a099_i80.png)
 
 *The shadow of a **spinning** (Kerr) black hole, a/M = 0.99 at 80 deg
 inclination. Spin breaks the circular symmetry: the co-rotating side is
 flattened and the whole shadow is displaced (here by 4.67 M across its
-horizontal extent). This is the closed-form Bardeen 1973 boundary — exact GR,
-anchored by its reduction to the sqrt(27) M circle as spin → 0 — and the
-signature the Event Horizon Telescope uses to constrain black-hole spin.*
+horizontal extent). This is the closed-form Bardeen 1973 boundary, evaluated
+in floating point; its a → 0 limit is the sqrt(27) M circle. Shadow asymmetry
+of this kind is the signature the Event Horizon Telescope uses to constrain
+black-hole spin.*
+
+**Claims, limits and corrections:** see [CLAIMS.md](CLAIMS.md),
+[LIMITATIONS.md](LIMITATIONS.md) and [ERRATA.md](ERRATA.md). This repository
+reproduces known results of classical general relativity; it does not claim
+progress on any open problem. The `main` branch contains no Lean file.
 
 Research-first C++20 black hole simulation lab, building toward a **visual,
 GPU-accelerated black hole simulation you can run on your own machine**.
@@ -42,9 +49,9 @@ through Git. ZIP files are intake artifacts only, never the source of truth.
 > **Author (Human-in-the-Loop):** Alexander Donahue
 > ([0thernes](https://github.com/0thernes)). Created and directed by Alexander
 > Donahue with substantial AI assistance (Anthropic Claude / Claude Code and a
-> multi-agent research-and-verification system); every physics result is
-> validated against independent published references, not asserted on
-> authority. See [`AUTHORS`](AUTHORS), [`CITATION.cff`](CITATION.cff), and
+> multi-agent research-and-verification system). Tests compare results with
+> closed-form and published reference values; the simulator physics has not
+> been independently audited. See [`AUTHORS`](AUTHORS), [`CITATION.cff`](CITATION.cff), and
 > ADR-0012. Scholarly citation and academic review are welcome.
 
 ## Table of Contents
@@ -63,8 +70,8 @@ through Git. ZIP files are intake artifacts only, never the source of truth.
 
 ```powershell
 # Clone, build, test, run — Windows PowerShell.
-git clone https://github.com/0thernes/Stress-Test-Agents-Maxxxing.git
-cd Stress-Test-Agents-Maxxxing
+git clone https://github.com/0thernes/black-hole-simulation-lab.git
+cd black-hole-simulation-lab
 
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
@@ -122,7 +129,7 @@ Implemented now:
   shadow radius validated against the analytic sqrt(27) M),
   `--disk <file.ppm> --inclination <deg>` (lensed accretion disk with
   gravitational + Doppler redshift), `--kerr-shadow <file.ppm>` (the
-  spinning black hole's asymmetric D-shaped shadow, exact at a → 0), and
+  spinning black hole's asymmetric D-shaped shadow), and
   `--kerr-disk <file.ppm>` (the frame-dragged Kerr lensed disk, ray-traced
   through real Kerr null geodesics).
 - Strong physical-units header (`include/blackhole_ds/units.hpp`) with
@@ -184,7 +191,7 @@ Not implemented yet (in build order):
 |-- src/
 |   |-- cli/main.cpp                CLI entry point
 |   `-- core/ metrics/ integrators/ data/   Future module homes
-|-- tests/smoke_tests.cpp           Analytic + dimensional-safety tests
+|-- tests/*.cpp                     13 CTest sources (smoke, geodesic, Kerr, QNM, thermo, ...)
 `-- tools/blackhole_ds_harness.py   Python reference harness
 ```
 
@@ -317,7 +324,7 @@ Full index: [docs/INDEX.md](docs/INDEX.md). The essentials:
 The visual simulation is the destination; these are the steps in order.
 
 1. First geodesic integrator (null geodesics in Schwarzschild, RK45 with
-   error control), validated against the analytic photon sphere.
+   error control) — DONE (see Current Status).
 2. Truth-tier column in `data/schema.sql` plus matching exporter and
    harness updates, so exact values and approximations can never share a
    table unlabeled.

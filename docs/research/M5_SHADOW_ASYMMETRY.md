@@ -42,6 +42,10 @@ every run.
 | Prograde equatorial photon radius at `a=1` | 1.0000 | 1 | ✅ |
 | Retrograde equatorial photon radius at `a=1` | 4.0000 | 4 | ✅ |
 
+Note: for `a < 1e-6` the script returns a hard-coded circle of radius `√27`,
+so the two `a=0` anchors check that shortcut, not the Bardeen formula. Only
+the two `a=1` anchors exercise the closed-form path.
+
 ## Edge-on (`i = 89.9°`) — maximal spin signature
 
 | a/M | width | height | d_eq | displacement | frac_asym | α range |
@@ -56,8 +60,10 @@ every run.
 At extremal spin edge-on the boundary spans α ∈ [−2.11, +6.99] — i.e. a flat
 prograde edge near `|α| ≈ 2 M` and a rounded retrograde edge near `|α| ≈ 7 M`,
 the classic D-shape of Bardeen (1973) and Chandrasekhar (1983), displaced by
-≈ 2.4 M. The vertical extent stays fixed at `2√27` because the β-turning
-points are set by the polar photon orbits, which are spin-insensitive.
+≈ 2.4 M. The vertical extent for an equatorial observer stays fixed at
+`2√27 M` because `η(r)` attains its maximum 27 at `r = 3M` for every spin
+(where `ξ = −2a`). (Corrected 2026-11-26: an earlier version attributed this
+to the polar photon orbits, which are spin-dependent; see ERRATA.md.)
 
 ## M87*-like inclination (`i = 17°`)
 
@@ -84,8 +90,11 @@ points are set by the polar photon orbits, which are spin-insensitive.
    consistent with why shadow-asymmetry alone weakly constrains M87* spin,
    whereas a high-inclination source (e.g. an edge-on disk) would show a
    pronounced D-shape.
-3. **Exact limits.** The `a → 0` circle (`2√27`) and the `a = 1` equatorial
-   photon radii (1 and 4) are reproduced to machine precision.
+3. **Limits.** The `a = 1` equatorial photon radii (1 and 4) are reproduced
+   to the script's tolerance. The `a = 0` case is special-cased in the script
+   to the `√27` circle, so the `a = 0` rows test that branch, not the Bardeen
+   formula; the Bardeen path approaches the circle to about `3e-4` at
+   `a = 1e-5` with 4000 samples.
 
 ## What remains (honest scope)
 

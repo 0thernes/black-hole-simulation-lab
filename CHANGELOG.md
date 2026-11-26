@@ -3,6 +3,27 @@
 All notable project changes should be recorded here. Keep this human-readable;
 use `docs/reports/PROJECT_LOG.md` for detailed operational notes.
 
+## 2026-11-26 (Claim corrections after the statement audit)
+
+Documentation only; no code, test or data change. Follows the 2026-11-26
+statement audit
+(<https://github.com/0thernes/0thernes-research-archive/blob/main/docs/reviews/2026-11-26-statement-audit.md>).
+
+- Added `CLAIMS.md`, `LIMITATIONS.md` and `ERRATA.md`. They state that `main`
+  has no Lean file, that the Lean file on the unmerged PR #9 branch holds eight
+  natural-number literal identities (not proofs about Schwarzschild formulas),
+  and list the known issues in that file and in the Kerr shadow script.
+- `README.md`: "GR-exact" and "exact GR" reworded to "exact GR equations,
+  evaluated or integrated numerically"; the claim that every physics result is
+  validated against independent references replaced by a plain statement that
+  the simulator physics has not been independently audited; clone URL, test
+  layout and milestone list brought up to date.
+- `docs/research/M5_SHADOW_ASYMMETRY.md`: corrected the reason for the
+  spin-independent edge-on height and the "machine precision" statement for
+  the `a = 0` anchors.
+- `CITATION.cff`: abstract wording as in the README; keyword "numerical
+  relativity" replaced by "null geodesics".
+
 ## 2026-06-14 (Adversarial audit remediation + Eshkol/Tsotchke capability study)
 
 A multi-agent, adversarially-verified audit (34 raw findings → 8 confirmed real)
