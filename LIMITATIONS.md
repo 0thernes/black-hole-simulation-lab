@@ -38,6 +38,24 @@ See [CLAIMS.md](CLAIMS.md) for what is claimed.
 
 - The licence is proprietary (all rights reserved). Third parties may view the
   code but not run or copy it, which limits independent replication.
-- No tagged release or `VERSION` file exists. `CMakeLists.txt` declares 0.1.0.
-- Some older documents use the historical repository name
+- No tagged release exists yet; `VERSION` and `CMakeLists.txt` both declare `0.1.0`.
+- Some older audit and workflow documents use the historical repository name
   `Stress-Test-Agents-Maxxxing`; GitHub redirects that name to this repository.
+
+## Platforms
+
+| OS | Status |
+|---|---|
+| Windows | Tested in CI (MSVC Debug & Release, 20/20 CTest) and locally (MinGW `g++`, 20/20 CTest; requires MinGW `bin/` on `PATH`) |
+| Linux | CI runs `clang-format==19.1.7` on `ubuntu-latest`; C++ build/CTest not run on Linux in CI |
+| macOS | Untested |
+
+## Literal versus metaphor
+
+| Term used | Literal meaning | Metaphor or marketing? |
+|---|---|---|
+| `analytic_classical` | Closed-form general-relativity equations evaluated in IEEE-754 double precision | Literal (subject to floating-point rounding) |
+| `numerical_approximation` | RK4 / Dormand-Prince ODE and null-geodesic integration with tested tolerances | Literal (approximate, not exact) |
+| `visualization_metaphor` (disk colour/emissivity ramp, photon-ring rim) | Procedural colour/brightness mapping chosen for readability | Metaphor — not a radiometric or GRMHD flux model |
+| `knowledge/brains/` ("Brain/Soul" XML profiles) | Structured reasoning-lens prompt checklists styled after historical physicists/mathematicians | Metaphor — not a claim of simulating any person's mind (see Integrity Charter §VI) |
+| "OPPENGROK" / "Research OS" | Internal project codename for the repo layout + validation scripts | Metaphor — not an operating system |

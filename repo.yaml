@@ -1,0 +1,117 @@
+# Project manifest for the Build Standard for LLMs v1.2.0.
+# Keep each item on one line. status: done | todo | partial | n/a (n/a needs a note).
+standard: "1.2.0"
+name: "black-hole-simulation-lab"
+description: "Research-first C++20 classical general-relativity black-hole simulation lab with truth-tier labeling and validated research corpora."
+owner: "0thernes"
+year: "2026"
+project_type: research
+stack: [c-cpp, python]
+flags:
+  public: true
+  package: true
+  visual: true
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: false
+items:
+  A01: {status: done, evidence: "README.md"}
+  A02: {status: todo}
+  A03: {status: done, evidence: "README.md#quickstart"}
+  A04: {status: done, evidence: "README.md#usage-examples"}
+  A05: {status: done, evidence: "docs/images/lensed_disk_i80.png"}
+  A06: {status: done, evidence: "LICENSE"}
+  A07: {status: done, evidence: "CHANGELOG.md"}
+  A08: {status: done, evidence: "VERSION"}
+  A09: {status: done, evidence: "tests/"}
+  A10: {status: done, evidence: ".github/workflows/ci.yml"}
+  A11: {status: todo}
+  A12: {status: done, evidence: ".gitignore"}
+  A13: {status: partial, note: ".gitattributes present; .editorconfig not yet added"}
+  A14: {status: done, evidence: "CONTRIBUTING.md"}
+  A15: {status: todo}
+  A16: {status: done, evidence: "SECURITY.md"}
+  A17: {status: todo}
+  A18: {status: todo}
+  A19: {status: partial, note: "GitHub About/topics managed on remote"}
+  A20: {status: done, evidence: "docs/architecture/ARCHITECTURE.md"}
+  A21: {status: done, evidence: "docs/log/DECISIONS.md"}
+  A22: {status: done, evidence: "CITATION.cff"}
+  A23: {status: done, note: "main branch; Alexander Stephen Donahue"}
+  A24: {status: done, evidence: "scripts/Validate-ResearchOS.py"}
+  A25: {status: partial, note: "CI runs ubuntu-latest for clang-format and windows-latest for C++ build/test"}
+  A26: {status: todo}
+  A27: {status: n/a, note: "CLI and research lab with no hosted Pages site"}
+  A28: {status: done, evidence: "CMakeLists.txt"}
+  A29: {status: done, evidence: "docs/planning/ROADMAP.md"}
+  A30: {status: todo}
+  A31: {status: done, evidence: "justfile"}
+  A32: {status: done, evidence: "AGENTS.md"}
+  A33: {status: partial, note: "CMake flags and CLI options documented in README.md and CMakeLists.txt"}
+  A34: {status: n/a, note: "Not a long-running service"}
+  A35: {status: todo}
+  A36: {status: n/a, note: "Not deployed as a hosted service"}
+  A37: {status: n/a, note: "No speed or performance claims made"}
+  A38: {status: n/a, note: "CLI tool with no graphical UI"}
+  A39: {status: done, evidence: "NOTICE"}
+  A40: {status: n/a, note: "Codebase does not call or ship an AI model at runtime"}
+  A41: {status: todo}
+  A42: {status: partial, note: "Status described in README.md and AGENTS.md"}
+  A43: {status: todo}
+  A44: {status: partial, evidence: "docs/GLOSSARY.md", note: "Glossary present; FAQ not yet added"}
+  A45: {status: n/a, note: "Collects or processes no personal data"}
+  B01: {status: done, evidence: "justfile"}
+  B02: {status: done, evidence: "requirements-dev.txt"}
+  B03: {status: done, evidence: ".github/workflows/ci.yml", note: "Deterministic corpus drift gate verified via git diff --exit-code"}
+  B04: {status: done, evidence: "CLAIMS.md"}
+  B05: {status: done, evidence: "tests/"}
+  B06: {status: done, evidence: "tests/cli_tests.cpp", note: "Bad CLI flags, invalid inputs, and WILL_FAIL CTest cases covered"}
+  B07: {status: done, evidence: "tests/integrator_tests.cpp", note: "Regressions added for rk45 endpoint step, rms norm floor, and extremal Kerr spin"}
+  B08: {status: partial, note: "Reference renders committed in docs/images/; automated pixel diff not yet wired"}
+  B09: {status: n/a, note: "No external network API or protocol exposed"}
+  B10: {status: todo}
+  B11: {status: done, evidence: "tests/kerr_metric_cross_check_tests.cpp", note: "Kerr a->0 reduction vs Schwarzschild and QNM Leaver vs WKB cross-checks"}
+  B12: {status: done, evidence: "tests/kerr_disk_tests.cpp", note: "Kerr disk ray tracer cross-checked against Schwarzschild disk tracer at a->0"}
+  B13: {status: todo}
+  B14: {status: partial, note: "Symmetry and conserved-quantity checks in disk_tests.cpp and kerr_geodesic_tests.cpp"}
+  B15: {status: todo}
+  B16: {status: todo}
+  B17: {status: done, evidence: ".github/workflows/ci.yml", note: "clang-format check and -Wall/-Wextra/-Wpedantic or /W4 compiler warnings"}
+  B18: {status: done, evidence: "include/blackhole_ds/units.hpp", note: "C++20 strong physical units with compile-time dimensional checks"}
+  B19: {status: n/a, note: "Single-threaded CPU simulation"}
+  B20: {status: partial, evidence: "tests/integrator_tests.cpp", note: "RK4/RK45 convergence, energy/Carter Q conservation, and rms floor tested; full FP stability audit open"}
+  B21: {status: n/a, note: "Not a service with external I/O dependencies"}
+  B22: {status: n/a, note: "No Lean proofs on main; see CLAIMS.md and ERRATA.md"}
+  B23: {status: n/a, note: "Not a concurrent protocol"}
+  B24: {status: n/a, note: "C++20 implementation"}
+  B25: {status: n/a, note: "No bounded model checking harnesses"}
+  B26: {status: n/a, note: "No speed or efficiency claims made"}
+  B27: {status: n/a, note: "No performance claims tracked"}
+  B28: {status: n/a, note: "Deterministic classical GR equations; no stochastic experimental arms"}
+  B29: {status: n/a, note: "No statistical comparative claims"}
+  B30: {status: n/a, note: "No statistical comparative claims"}
+  B31: {status: n/a, note: "No multiple-comparison hypothesis testing"}
+  B32: {status: n/a, note: "No experimental pre-registration claims"}
+  B33: {status: n/a, note: "No ML models trained or selected"}
+  B34: {status: n/a, note: "No generative AI runtime component"}
+  B35: {status: todo}
+  B36: {status: partial, evidence: "SECURITY.md", note: "Scope and supply-chain notes in SECURITY.md; standalone threat model not yet written"}
+  B37: {status: todo, note: "No tagged release yet"}
+  B38: {status: todo, note: "No tagged release yet"}
+  B39: {status: partial, evidence: "knowledge/brains/MANIFEST.json"}
+  B40: {status: done, evidence: "docs/reports/PROJECT_LOG.md"}
+  B41: {status: done, evidence: "LIMITATIONS.md"}
+  B42: {status: done, evidence: "CLAIMS.md"}
+  B43: {status: done, evidence: "REPLICATION.md"}
+  B44: {status: partial, evidence: "REPLICATION.md", note: "CI and author workstation runs recorded; no third-party replication yet"}
+  B45: {status: done, evidence: "docs/audits/AUDIT-2026-06-12-FULL-REPO-REVIEW.md"}

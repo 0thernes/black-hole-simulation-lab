@@ -7,7 +7,7 @@ here are about secret hygiene and supply-chain trust rather than user data.
 If you find something concerning, please open a private security advisory on
 the GitHub repository:
 
-`https://github.com/0thernes/Stress-Test-Agents-Maxxxing/security/advisories`
+`https://github.com/0thernes/black-hole-simulation-lab/security/advisories`
 
 Do not file public issues for vulnerabilities until they are remediated.
 

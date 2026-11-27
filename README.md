@@ -22,9 +22,11 @@ of this kind is the signature the Event Horizon Telescope uses to constrain
 black-hole spin.*
 
 **Claims, limits and corrections:** see [CLAIMS.md](CLAIMS.md),
-[LIMITATIONS.md](LIMITATIONS.md) and [ERRATA.md](ERRATA.md). This repository
-reproduces known results of classical general relativity; it does not claim
-progress on any open problem. The `main` branch contains no Lean file.
+[LIMITATIONS.md](LIMITATIONS.md), [ERRATA.md](ERRATA.md), and
+[REPLICATION.md](REPLICATION.md) (agent instructions: [AGENTS.md](AGENTS.md)).
+This repository reproduces known results of classical general relativity; it
+does not claim progress on any open problem. The `main` branch contains no
+Lean file.
 
 Research-first C++20 black hole simulation lab, building toward a **visual,
 GPU-accelerated black hole simulation you can run on your own machine**.
@@ -102,6 +104,13 @@ ctest --test-dir build -C Release --output-on-failure
 
 New here? Read [docs/INDEX.md](docs/INDEX.md) (the documentation map) and
 [docs/GLOSSARY.md](docs/GLOSSARY.md).
+
+## Usage Examples
+
+The Quickstart commands above exercise every CLI mode (`--mass`, `--spin`,
+`--format csv`, `--deflection`, `--shadow`, `--image`, `--disk`,
+`--kerr-shadow`, `--kerr-disk`). For full clean-clone reproduction steps and
+expected outputs, see [REPLICATION.md](REPLICATION.md).
 
 ## Current Status
 
@@ -283,7 +292,7 @@ Incoming ZIP/package workflow:
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File .\scripts\local\Sync-OppengrokLocalRepo.ps1 `
   -PackagePath "$env:USERPROFILE\Downloads\oppengrok-blackhole-sim-v5-research-os.zip" `
-  -RemoteUrl "https://github.com/0thernes/Stress-Test-Agents-Maxxxing.git" `
+  -RemoteUrl "https://github.com/0thernes/black-hole-simulation-lab.git" `
   -Push
 ```
 

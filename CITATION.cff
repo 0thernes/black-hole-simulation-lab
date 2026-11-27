@@ -7,14 +7,18 @@ message: >-
   and review (see AUTHORS and docs/log/DECISIONS.md, ADR-0012).
 type: software
 authors:
-  - given-names: Alexander
+  - given-names: Alexander Stephen
     family-names: Donahue
     alias: 0thernes
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
     email: 0_0@0thernes.art
     roles:
       - "Author"
       - "Director"
       - "Reviewer (Human-in-the-Loop)"
+version: "0.1.0"
+date-released: "2026-11-27"
 repository-code: "https://github.com/0thernes/black-hole-simulation-lab"
 abstract: >-
   A research-first, C++20 general-relativity black-hole simulation lab:

@@ -1,0 +1,25 @@
+# black-hole-simulation-lab
+
+> Research-first C++20 classical general-relativity black-hole simulation lab (Schwarzschild and Kerr observables, null-geodesic ray tracers, Bardeen shadow boundary, thermodynamics, quasinormal modes, and validated research corpora). Follows Build Standard for LLMs v1.2.0.
+
+Start with `AGENTS.md` for canonical commands, hard rules, and known traps.
+
+## Agent instructions
+
+- [AGENTS.md](AGENTS.md): canonical agent instructions, commands, hard rules (R1–R8), finding classes, and known traps
+
+## Verification and integrity
+
+- [CLAIMS.md](CLAIMS.md): scoped claims, evidence, and falsification conditions
+- [LIMITATIONS.md](LIMITATIONS.md): formal, numerical, platform, and real-vs-metaphor limits
+- [ERRATA.md](ERRATA.md): dated corrections and known code/doc issues from the 2026-11-26 audit
+- [REPLICATION.md](REPLICATION.md): exact clean-clone build, test, and validation protocol
+- [Scientific Integrity Charter](docs/vision/SCIENTIFIC_INTEGRITY_CHARTER.md): six scientific truth tiers
+
+## Project docs
+
+- [README.md](README.md): purpose, quickstart, usage examples, current status, and layout
+- [docs/INDEX.md](docs/INDEX.md): full documentation map
+- [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md): C++20 kernel and data contracts
+- [CHANGELOG.md](CHANGELOG.md): dated change history
+- [SECURITY.md](SECURITY.md): security policy and secret hygiene

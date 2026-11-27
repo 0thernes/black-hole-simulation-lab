@@ -3,6 +3,25 @@
 All notable project changes should be recorded here. Keep this human-readable;
 use `docs/reports/PROJECT_LOG.md` for detailed operational notes.
 
+## [0.1.0] - 2026-11-27 (Build Standard v1.2.0 hardening)
+
+Repository hygiene, Build Standard v1.2.0 alignment, and local build/test
+verification. No physics equations or C++ kernel code changed.
+
+- Removed R4-banned bot/review configs: `.github/dependabot.yml` and
+  `.coderabbit.yaml`.
+- Added single version source `VERSION` (`0.1.0`, matching `CMakeLists.txt`
+  and `CITATION.cff`), `repo.yaml`, `justfile`, `REPLICATION.md`, and canonical
+  agent entry points (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
+  `.cursor/rules/build-standard.mdc`, `llms.txt`).
+- Updated `CLAIMS.md` with explicit falsification ("What would prove us wrong")
+  criteria and recorded the 2026-11-27 local verification run (20/20 CTest
+  passed, `Validate-ResearchOS.py` passed, `kerr_shadow_asymmetry.py` exit 0).
+- Updated `LIMITATIONS.md` with platform coverage and a literal-vs-metaphor
+  table; fixed remaining stale `Stress-Test-Agents-Maxxxing` URLs in
+  `README.md` and `SECURITY.md`; added ORCID and version metadata to
+  `CITATION.cff`.
+
 ## 2026-11-26 (Claim corrections after the statement audit)
 
 Documentation only; no code, test or data change. Follows the 2026-11-26
