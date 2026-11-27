@@ -57,7 +57,7 @@ items:
   A30: {status: todo}
   A31: {status: done, evidence: "justfile"}
   A32: {status: done, evidence: "AGENTS.md"}
-  A33: {status: partial, note: "CMake flags and CLI options documented in README.md and CMakeLists.txt"}
+  A33: {status: done, evidence: "docs/configuration.md"}
   A34: {status: n/a, note: "Not a long-running service"}
   A35: {status: todo}
   A36: {status: n/a, note: "Not deployed as a hosted service"}
@@ -106,7 +106,7 @@ items:
   B34: {status: n/a, note: "No generative AI runtime component"}
   B35: {status: todo}
   B36: {status: partial, evidence: "SECURITY.md", note: "Scope and supply-chain notes in SECURITY.md; standalone threat model not yet written"}
-  B37: {status: todo, note: "No tagged release yet"}
+  B37: {status: done, evidence: ".github/workflows/ci.yml", note: "SHA256SUMS generated in CI build job"}
   B38: {status: todo, note: "No tagged release yet"}
   B39: {status: partial, evidence: "knowledge/brains/MANIFEST.json"}
   B40: {status: done, evidence: "docs/reports/PROJECT_LOG.md"}

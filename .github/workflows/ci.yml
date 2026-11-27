@@ -105,3 +105,13 @@ jobs:
 
       - name: CTest
         run: ctest --test-dir build -C ${{ matrix.config }} --output-on-failure
+
+      - name: Record binary checksums (SHA256SUMS)
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path build -Recurse -Filter blackhole_ds.exe | Select-Object -First 1
+          if ($exe) {
+            $h = (Get-FileHash -Algorithm SHA256 -Path $exe.FullName).Hash.ToLowerInvariant()
+            "$h  $($exe.Name)" | Out-File -Encoding ascii -FilePath build/SHA256SUMS
+            Get-Content build/SHA256SUMS
+          }
